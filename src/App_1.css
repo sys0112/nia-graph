@@ -1,0 +1,123 @@
+/* 
+
+
+.frame {
+  background-color: transparent;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  width: 100%;
+}
+
+.frame .div {
+  height: 577px;
+  position: relative;
+  width: 1271px;
+}
+
+.frame .overlap {
+  background-color: #d5cbcb;
+  height: 412px;
+  left: 825px;
+  position: absolute;
+  top: 0;
+  width: 446px;
+}
+
+.frame .div-2 {
+  background-color: #ffffff;
+  height: 343px;
+  left: 12px;
+  position: absolute;
+  top: 58px;
+  width: 422px;
+}
+
+.frame .div-3 {
+  background-color: #ffffff;
+  height: 30px;
+  left: 12px;
+  position: absolute;
+  top: 12px;
+  width: 422px;
+}
+
+.frame .overlap-group {
+  background-color: #d4c7c7;
+  height: 527px;
+  left: 106px;
+  position: absolute;
+  top: 50px;
+  width: 708px;
+}
+
+.frame .div-4 {
+  background-color: #ffffff;
+  height: 176px;
+  left: 11px;
+  position: absolute;
+  top: 44px;
+  width: 686px;
+}
+
+.frame .div-5 {
+  background-color: #ffffff;
+  height: 274px;
+  left: 11px;
+  position: absolute;
+  top: 236px;
+  width: 686px;
+}
+
+.frame .div-6 {
+  background-color: #ffffff;
+  height: 30px;
+  left: 11px;
+  position: absolute;
+  top: 8px;
+  width: 686px;
+}
+
+.frame .div-7 {
+  background-color: #e7dbdb;
+  height: 100px;
+  left: 0;
+  position: absolute;
+  top: 0;
+  width: 100px;
+}
+
+.frame .div-8 {
+  background-color: #ffffff;
+  height: 100px;
+  left: 0;
+  position: absolute;
+  top: 110px;
+  width: 100px;
+}
+
+.frame .div-9 {
+  background-color: #ffffff;
+  height: 100px;
+  left: 0;
+  position: absolute;
+  top: 220px;
+  width: 100px;
+}
+
+.frame .div-10 {
+  background-color: #ffffff;
+  height: 42px;
+  left: 106px;
+  position: absolute;
+  top: 0;
+  width: 708px;
+}
+
+.date-click-section {
+  padding: 10px;
+  margin-bottom: 20px;
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+} */

@@ -14,7 +14,7 @@ const IntensityChart: React.FC = () => {
   const [data, setData] = useState<DataItem[]>([]);
 
   useEffect(() => {
-    fetch("http://localhost:50016/nomo/result")
+    fetch("http://localhost:50013/nomo/result")
       .then((response) => response.json())
       .then((jsonData) => {
         console.log(jsonData);  // Log the fetched data
@@ -23,7 +23,7 @@ const IntensityChart: React.FC = () => {
         const transformedData: DataItem[] = jsonData
           .map((item: any, index: number) => ({
             time: (index + 1) * 100,  // Change the time values to 100, 200, 300, ...
-            intensity: item.nomovalue,
+            intensity: item.rainfallintensity,
             alarm: item.isalarm,
             listidx: item.listidx,  // Keep the listidx for sorting
           }))

@@ -12,18 +12,25 @@ const RainfallChart: React.FC = () => {
   const [data, setData] = useState<DataItem[]>([]);
 
   useEffect(() => {
-    fetch("http://localhost:50016/nomo/result")
+    fetch("http://localhost:50013/flood/result")
       .then((response) => response.json())
       .then((jsonData) => {
         console.log(jsonData);  // Add this line to log the fetched data
 
-        // API 데이터 변환 (duration -> time, rainfallintensity -> rainfall)
+        // API 데이터 변환 (localdatetime -> time, rainfallintensity -> rainfall)
         const transformedData: DataItem[] = jsonData
-          .map((item: any) => ({
-            time: `${item.duration}시`,
-            rainfall: item.rainfallintensity,
-            listidx: item.listidx,  // Keep the listidx for sorting
-          }))
+          .map((item: any) => {
+            // Extract date and hour from localdatetime
+            const date = new Date(item.localdatetime);
+            const day = date.getDate();  // Get the day of the month
+            const hour = date.getHours();  // Get the hour
+
+            return {
+              time: `${day}일 ${hour}시`,  // Format the time as "26일 8시"
+              rainfall: item.rainfall,
+              listidx: item.listidx,  // Keep the listidx for sorting
+            };
+          })
           // Explicitly type 'a' and 'b' as DataItem
           .sort((a: DataItem, b: DataItem) => a.listidx - b.listidx);  // Sort the data by listidx
 
