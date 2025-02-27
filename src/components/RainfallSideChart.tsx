@@ -6,6 +6,7 @@ interface DataItem {
   time: string;
   waterlevel: number;
   listidx: number; // Add listidx for sorting
+  timeLabel: string;  // Add timeLabel to track unique times
 }
 
 const RainfallSideChart: React.FC = () => {
@@ -15,7 +16,9 @@ const RainfallSideChart: React.FC = () => {
     fetch("http://localhost:50013/simulation/waterlevel")
       .then((response) => response.json())
       .then((jsonData) => {
-        console.log(jsonData);  // Add this line to log the fetched data
+        console.log(jsonData);  // Log the fetched data for debugging
+
+        const seenTimes = new Set<string>();  // Set to track duplicate times
 
         // API 데이터 변환 (localdatetime -> time, waterlevel -> waterlevel)
         const transformedData: DataItem[] = jsonData
@@ -28,15 +31,21 @@ const RainfallSideChart: React.FC = () => {
             const timeString = `${day}일 ${hour}시`;  // Format the time as "26일 8시"
             console.log("Formatted time:", timeString); // Debugging line
 
+            // Check if the time is already in the Set, and decide whether to set the label
+            const timeLabel = seenTimes.has(timeString) ? "" : timeString;
+            seenTimes.add(timeString);  // Add the time to the Set to track it
+
             return {
               time: timeString,
               waterlevel: item.waterlevel,
               listidx: item.listidx,  // Keep the listidx for sorting
+              timeLabel: timeLabel,    // Add the timeLabel to the data item
             };
           })
           // Sort the data by listidx
           .sort((a: DataItem, b: DataItem) => a.listidx - b.listidx);  // Sort the data by listidx
 
+        console.log("🎯 최종 변환된 데이터:", transformedData);  // Log the final transformed data
         setData(transformedData);
       })
       .catch((error) => console.error("Error fetching data:", error));
@@ -47,18 +56,25 @@ const RainfallSideChart: React.FC = () => {
       <h2 className="text-lg font-bold mb-2 text-white">강수량 및 수위</h2>
 
       <LineChart width={600} height={300} data={data}>
-        <CartesianGrid strokeDasharray="3 3" stroke="gray" />
+        {/* Remove the vertical grid lines by setting vertical={false} */}
+        <CartesianGrid strokeDasharray="3 3" stroke="gray" vertical={false} />
+
         <XAxis dataKey="time" />
-        <YAxis />
+        
+        {/* Modify Y-axis ticks and range */}
+        <YAxis domain={[0, 16]} ticks={[4, 6, 8, 10, 12, 14, 16]} axisLine={false} tickLine={false} />
 
         {/* 기준선 (예: 수위 10m 기준선) */}
-        <ReferenceLine y={2} stroke="red" label="기준 수위" />
+        <ReferenceLine y={1} stroke="red" label="기준 수위" />
 
-        {/* 시간 기준 점선 (예: 14시 점선) */}
-        <ReferenceLine x="26일 9시" stroke="blue" strokeDasharray="3 3" />
+        {/* Y축 기준선 추가 (4, 6, 8, 10, 12, 14, 16) */}
+        <ReferenceLine x="27일 10시" stroke="blue" strokeDasharray="3 3" label="기준선" />
+
 
         <Tooltip />
-        <Line type="monotone" dataKey="waterlevel" stroke="#00FF00" strokeWidth={2} />
+        
+        {/* Remove the dot by setting dot={false} */}
+        <Line type="monotone" dataKey="waterlevel" stroke="#00FF00" strokeWidth={2} dot={false} />
       </LineChart>
     </div>
   );

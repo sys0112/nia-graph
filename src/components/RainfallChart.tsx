@@ -1,9 +1,9 @@
 import React, { useEffect, useState } from "react";
-import { BarChart, Bar, XAxis, YAxis, Tooltip, CartesianGrid } from "recharts";
+import { BarChart, Bar, XAxis, YAxis, Tooltip, ReferenceLine } from "recharts";
 
-// Define the interface for the data item
 interface DataItem {
   time: string;
+  timeLabel: string;
   rainfall: number;
   listidx: number;
 }
@@ -15,28 +15,32 @@ const RainfallChart: React.FC = () => {
     fetch("http://localhost:50013/flood/result")
       .then((response) => response.json())
       .then((jsonData) => {
-        console.log(jsonData);  // Add this line to log the fetched data
+        console.log("📌 원본 데이터:", jsonData); // 원본 데이터 확인
 
-        // API 데이터 변환 (localdatetime -> time, rainfallintensity -> rainfall)
-        const transformedData: DataItem[] = jsonData
-          .map((item: any) => {
-            // Extract date and hour from localdatetime
-            const date = new Date(item.localdatetime);
-            const day = date.getDate();  // Get the day of the month
-            const hour = date.getHours();  // Get the hour
+        const seenTimes = new Set<string>(); // 중복 체크용 Set
 
-            return {
-              time: `${day}일 ${hour}시`,  // Format the time as "26일 8시"
-              rainfall: item.rainfall,
-              listidx: item.listidx,  // Keep the listidx for sorting
-            };
-          })
-          // Explicitly type 'a' and 'b' as DataItem
-          .sort((a: DataItem, b: DataItem) => a.listidx - b.listidx);  // Sort the data by listidx
+        const transformedData: DataItem[] = jsonData.map((item: any) => {
+          const date = new Date(item.localdatetime);
+          const day = date.getDate();
+          const hour = date.getHours();
+          const timeStr = `${day}일 ${hour}시`;
 
+          // 같은 시간대의 첫 번째 항목만 라벨 표시
+          const timeLabel = seenTimes.has(timeStr) ? "" : timeStr;
+          seenTimes.add(timeStr);
+
+          return {
+            time: timeStr,
+            timeLabel,
+            rainfall: item.rainfall,
+            listidx: item.listidx,
+          };
+        });
+
+        console.log("🎯 최종 변환된 데이터:", transformedData); // 최종 변환 데이터 확인
         setData(transformedData);
       })
-      .catch((error) => console.error("Error fetching data:", error));
+      .catch((error) => console.error("❌ 데이터 가져오기 실패:", error));
   }, []);
 
   return (
@@ -44,10 +48,20 @@ const RainfallChart: React.FC = () => {
       <h2 className="text-lg font-bold mb-2 text-white">강수량 차트</h2>
 
       <BarChart width={600} height={300} data={data}>
-        <CartesianGrid strokeDasharray="3 3" stroke="gray" />
-        <XAxis dataKey="time" />
-        <YAxis domain={["dataMax", 0]} reversed={true} ticks={[5, 10, 15, 20]} />
+        <XAxis
+          dataKey="timeLabel"
+          interval={0} // 모든 라벨 표시
+          tick={{ fill: "white", fontSize: 12 }} // 글씨 색상 및 크기 조정
+          tickMargin={10} // X축과의 간격 조정
+        />
+        <YAxis domain={[0, 50]} ticks={[0, 25, 50]} reversed={true} axisLine={false} tickLine={false} />
         <Tooltip />
+
+        {/* Y축 기준선 (실선 3줄 추가) */}
+        <ReferenceLine y={0} stroke="white" strokeDasharray="3 3" strokeOpacity={0.5} />
+        <ReferenceLine y={25} stroke="white" strokeDasharray="3 3" strokeOpacity={0.5} />
+        <ReferenceLine y={50} stroke="white" strokeDasharray="3 3" strokeOpacity={0.5} />
+
         <Bar dataKey="rainfall" fill="#4C9AFF" />
       </BarChart>
     </div>

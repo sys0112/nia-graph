@@ -1,123 +1,66 @@
-/* 
+/* Reset default margin and padding */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
 
+/* Main container */
+.main-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  padding: 20px;
+  gap: 20px;
+}
 
+/* Grid layout for frame */
 .frame {
-  background-color: transparent;
-  display: flex;
-  flex-direction: row;
-  justify-content: center;
-  width: 100%;
+  display: grid;
+  grid-template-columns: 250px 1fr; /* Left column for LeftMenu, right for content */
+  grid-template-rows: auto 1fr; /* Header and content below */
+  gap: 20px;
 }
 
-.frame .div {
-  height: 577px;
-  position: relative;
-  width: 1271px;
+/* Left Menu */
+.left-menu {
+  background-color: #f8f8f8;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
 }
 
-.frame .overlap {
-  background-color: #d5cbcb;
-  height: 412px;
-  left: 825px;
-  position: absolute;
-  top: 0;
-  width: 446px;
+/* Header section (ChartHeader) */
+.header-1 {
+  background-color: #f4f4f4;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  grid-column: 2 / 3; /* Place the header on the second column */
 }
 
-.frame .div-2 {
-  background-color: #ffffff;
-  height: 343px;
-  left: 12px;
-  position: absolute;
-  top: 58px;
-  width: 422px;
+/* Grid layout for content sections (div-1, div-2, div-3) */
+.div-1, .div-2, .div-3 {
+  background-color: #fff;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
 }
 
-.frame .div-3 {
-  background-color: #ffffff;
-  height: 30px;
-  left: 12px;
-  position: absolute;
-  top: 12px;
-  width: 422px;
+/* div-1 occupies the full first row */
+.div-1 {
+  grid-column: 2 / 3;
+  grid-row: 2 / 3;
 }
 
-.frame .overlap-group {
-  background-color: #d4c7c7;
-  height: 527px;
-  left: 106px;
-  position: absolute;
-  top: 50px;
-  width: 708px;
+/* div-2 occupies the second column, second row */
+.div-2 {
+  grid-column: 2 / 3;
+  grid-row: 2 / 3;
 }
 
-.frame .div-4 {
-  background-color: #ffffff;
-  height: 176px;
-  left: 11px;
-  position: absolute;
-  top: 44px;
-  width: 686px;
+/* div-3 occupies the full second row (beneath div-1) */
+.div-3 {
+  grid-column: 2 / 3;
+  grid-row: 2 / 3;
 }
-
-.frame .div-5 {
-  background-color: #ffffff;
-  height: 274px;
-  left: 11px;
-  position: absolute;
-  top: 236px;
-  width: 686px;
-}
-
-.frame .div-6 {
-  background-color: #ffffff;
-  height: 30px;
-  left: 11px;
-  position: absolute;
-  top: 8px;
-  width: 686px;
-}
-
-.frame .div-7 {
-  background-color: #e7dbdb;
-  height: 100px;
-  left: 0;
-  position: absolute;
-  top: 0;
-  width: 100px;
-}
-
-.frame .div-8 {
-  background-color: #ffffff;
-  height: 100px;
-  left: 0;
-  position: absolute;
-  top: 110px;
-  width: 100px;
-}
-
-.frame .div-9 {
-  background-color: #ffffff;
-  height: 100px;
-  left: 0;
-  position: absolute;
-  top: 220px;
-  width: 100px;
-}
-
-.frame .div-10 {
-  background-color: #ffffff;
-  height: 42px;
-  left: 106px;
-  position: absolute;
-  top: 0;
-  width: 708px;
-}
-
-.date-click-section {
-  padding: 10px;
-  margin-bottom: 20px;
-  display: flex;
-  justify-content: flex-start;
-  align-items: center;
-} */
