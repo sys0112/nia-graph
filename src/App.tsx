@@ -10,32 +10,49 @@ import LeftMenu from "./components/LeftMenu"; // 추가
 const App: React.FC = () => {
   return (
     <Layout>
-      <div className="main-container">
+    
+    <div className="desktop">
+      <div className="main-wrapper">
+        <div className="main">
+          <div className="overlap">
 
-        {/* Grid for header and content */}
-        <div className="frame">
-          {/* LeftMenu on the left side */}
-          <div className="left-menu">
+            <div className="overlap-group" />
+          <IntensityChart />
+
+   
+            <div className="r-up-tit" />
+            
+          </div>
+
+          <div className="div">
+          <ChartHeader />
+            <div className="chart-up">
+              <div className="ctlu" />
+              <RainfallChart />
+            </div>
+
+            <img className="chart-down"  />
+            <RainfallSideChart />
+
+            <div className="l-tit" />
             <LeftMenu />
           </div>
 
-          {/* Header (ChartHeader) */}
-          <div className="header-1">
-            <ChartHeader />
+          <div className="bt" />
+          <LeftMenu />
+          <div className="bt-wrapper">
+            <div className="bt-2" />
           </div>
 
-          {/* Chart components */}
-          <div className="div-1">
-            <RainfallChart />
+          <div className="div-wrapper">
+            <div className="bt-2" />
           </div>
-          <div className="div-2">
-            <RainfallSideChart />
-          </div>
-          <div className="div-3">
-            <IntensityChart />
-          </div>
+
+          <div className="l-up-tit" />
         </div>
       </div>
+    </div>
+
     </Layout>
   );
 };
