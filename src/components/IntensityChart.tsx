@@ -44,11 +44,11 @@ const IntensityChart: React.FC = () => {
     <div className="bg-gray-700 p-4 rounded-lg">
       <h2 className="text-lg font-bold mb-2">강우 강도 & 지속시간</h2>
       <LineChart width={400} height={300} data={data}>
-        <CartesianGrid strokeDasharray="3 3" />
+        <CartesianGrid vertical={false} /> {/* 세로줄 없애기 */}
         <XAxis dataKey="time" label={{ value: "강우 지속시간(분)", position: "insideBottom", offset: -5 }} />
-        <YAxis label={{ value: "강우 강도 (mm/hr)", angle: -90, position: "insideLeft" }} />
+        <YAxis label={{ value: "강우 강도 (mm/hr)", angle: -90, position: "insideLeft" }} axisLine={false} /> {/* Y축 선 없애기 */}
         <Tooltip />
-        <Line type="monotone" dataKey="intensity" stroke="#61dafb" />
+        <Line type="monotone" dataKey="intensity" stroke="#61dafb" dot={false} /> {/* 동그라미 없애기 */}
         
         {data.map((entry, index) => (
           <ReferenceDot key={index} x={entry.time} y={entry.alarm} r={4} fill="red" stroke="red" />

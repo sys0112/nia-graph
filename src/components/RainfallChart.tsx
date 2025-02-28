@@ -45,7 +45,6 @@ const RainfallChart: React.FC = () => {
 
   return (
     <div className="bg-gray-700 p-4 rounded-lg shadow-lg">
-      <h2 className="text-lg font-bold mb-2 text-white">강수량 차트</h2>
 
       <BarChart width={600} height={300} data={data}>
         <XAxis
@@ -54,13 +53,28 @@ const RainfallChart: React.FC = () => {
           tick={{ fill: "white", fontSize: 12 }} // 글씨 색상 및 크기 조정
           tickMargin={10} // X축과의 간격 조정
         />
-        <YAxis domain={[0, 50]} ticks={[0, 25, 50]} reversed={true} axisLine={false} tickLine={false} />
+        <YAxis
+          domain={[0, 50]}
+          ticks={[0, 25, 50]}
+          label={{
+            value: "강수량(mm)",
+            angle: -90,  // 레이블의 각도를 0으로 설정 (수평 배치)
+            position: "center",  // 레이블을 Y축의 중앙에 위치
+            dx: -15,  // X축에서 레이블의 위치를 조금 왼쪽으로 이동
+          }}
+          reversed={true}
+          axisLine={false}
+          tickLine={false}
+          allowDataOverflow={true} // 데이터 오버플로우 허용
+          padding={{ top: 20 }} // 위쪽 여백 추가
+        />
+
         <Tooltip />
 
         {/* Y축 기준선 (실선 3줄 추가) */}
-        <ReferenceLine y={0} stroke="white" strokeDasharray="3 3" strokeOpacity={0.5} />
-        <ReferenceLine y={25} stroke="white" strokeDasharray="3 3" strokeOpacity={0.5} />
-        <ReferenceLine y={50} stroke="white" strokeDasharray="3 3" strokeOpacity={0.5} />
+        <ReferenceLine y={0} stroke="white" strokeOpacity={0.5} />
+        <ReferenceLine y={25} stroke="white" strokeOpacity={0.5} />
+        <ReferenceLine y={50} stroke="white" strokeOpacity={0.5} />
 
         <Bar dataKey="rainfall" fill="#4C9AFF" />
       </BarChart>

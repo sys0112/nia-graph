@@ -7,10 +7,13 @@ interface DataItem {
   waterlevel: number;
   listidx: number; // Add listidx for sorting
   timeLabel: string;  // Add timeLabel to track unique times
+  timeIndex: number;  // Add timeIndex for X-axis positioning
 }
 
 const RainfallSideChart: React.FC = () => {
   const [data, setData] = useState<DataItem[]>([]);
+  const [referenceTime, setReferenceTime] = useState<string>("");
+  const [referenceIndex, setReferenceIndex] = useState<number | null>(null);
 
   useEffect(() => {
     fetch("http://localhost:50013/simulation/waterlevel")
@@ -22,7 +25,7 @@ const RainfallSideChart: React.FC = () => {
 
         // API 데이터 변환 (localdatetime -> time, waterlevel -> waterlevel)
         const transformedData: DataItem[] = jsonData
-          .map((item: any) => {
+          .map((item: any, index: number) => {
             // Extract date and hour from localdatetime
             const date = new Date(item.localdatetime);
             const day = date.getDate();  // Get the day of the month
@@ -40,6 +43,7 @@ const RainfallSideChart: React.FC = () => {
               waterlevel: item.waterlevel,
               listidx: item.listidx,  // Keep the listidx for sorting
               timeLabel: timeLabel,    // Add the timeLabel to the data item
+              timeIndex: index,       // Use the index for X-axis positioning
             };
           })
           // Sort the data by listidx
@@ -47,32 +51,71 @@ const RainfallSideChart: React.FC = () => {
 
         console.log("🎯 최종 변환된 데이터:", transformedData);  // Log the final transformed data
         setData(transformedData);
+
+        // Check if there's a "t" in checktime and extract the corresponding time
+        const reference = jsonData.find((item: any) => item.checktime === "b");
+        if (reference) {
+          const refDate = new Date(reference.localdatetime);
+          const refDay = refDate.getDate();
+          const refHour = refDate.getHours();
+          const refTimeString = `${refDay}일 ${refHour}시`;  // Format for reference line
+
+          console.log("Reference Time112 String:", refTimeString);  
+
+          setReferenceTime(refTimeString);
+
+          // Find the corresponding index for the reference time
+          const refIndex = transformedData.findIndex((item) => item.timeLabel === refTimeString);
+          if (refIndex !== -1) {
+            setReferenceIndex(refIndex); // Set the reference index
+          }
+        }
       })
       .catch((error) => console.error("Error fetching data:", error));
   }, []);
 
   return (
     <div className="bg-gray-700 p-4 rounded-lg shadow-lg">
-      <h2 className="text-lg font-bold mb-2 text-white">강수량 및 수위</h2>
 
       <LineChart width={600} height={300} data={data}>
         {/* Remove the vertical grid lines by setting vertical={false} */}
-        <CartesianGrid strokeDasharray="3 3" stroke="gray" vertical={false} />
+        <CartesianGrid stroke="gray" vertical={false} />
 
-        <XAxis dataKey="time" />
-        
+        <XAxis
+          dataKey="timeLabel"
+          interval={0} // 모든 라벨 표시
+          tick={{ fill: "white", fontSize: 12 }} // 글씨 색상 및 크기 조정
+          tickMargin={10} // X축과의 간격 조정
+        />
+
         {/* Modify Y-axis ticks and range */}
-        <YAxis domain={[0, 16]} ticks={[4, 6, 8, 10, 12, 14, 16]} axisLine={false} tickLine={false} />
+        <YAxis 
+          domain={[0, 16]} 
+          ticks={[0, 2, 4, 6, 8, 10, 12, 14, 16]} 
+          label={{
+            value: "수위(EL.m)",
+            angle: -90,  // 레이블의 각도를 0으로 설정 (수평 배치)
+            position: "center",  // 레이블을 Y축의 중앙에 위치
+            dx: -15,  // X축에서 레이블의 위치를 조금 왼쪽으로 이동
+          }} 
+          axisLine={false} 
+          tickLine={false} />
 
         {/* 기준선 (예: 수위 10m 기준선) */}
-        <ReferenceLine y={1} stroke="red" label="기준 수위" />
+        <ReferenceLine y={5} stroke="red" label="기준 수위" />
 
-        {/* Y축 기준선 추가 (4, 6, 8, 10, 12, 14, 16) */}
-        <ReferenceLine x="27일 10시" stroke="blue" strokeDasharray="3 3" label="기준선" />
-
+        {/* Dynamic reference line based on checktime */}
+        {referenceIndex !== null && (
+          <ReferenceLine
+            x={referenceIndex} // Use the reference index for X-axis
+            stroke="blue"
+            strokeDasharray="3 3"
+            label="기준선"
+          />
+        )}
 
         <Tooltip />
-        
+
         {/* Remove the dot by setting dot={false} */}
         <Line type="monotone" dataKey="waterlevel" stroke="#00FF00" strokeWidth={2} dot={false} />
       </LineChart>
