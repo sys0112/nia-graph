@@ -12,6 +12,20 @@ const App: React.FC = () => {
     <Layout>
     
     <div className="desktop">
+
+          <div className="bt-1" />
+          <LeftMenu />
+
+          <div className="div-wrapper">
+          </div>
+          
+          <div className="bt-2" />
+
+          <div className="bt-3" />
+
+
+
+
       <div className="main-wrapper">
         <div className="main">
           <div className="overlap">
@@ -39,15 +53,6 @@ const App: React.FC = () => {
             <LeftMenu />
           </div>
 
-          <div className="bt" />
-          <LeftMenu />
-          <div className="bt-wrapper">
-            <div className="bt-2" />
-          </div>
-
-          <div className="div-wrapper">
-            <div className="bt-2" />
-          </div>
 
           <div className="l-up-tit" />
         </div>

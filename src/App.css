@@ -14,10 +14,10 @@
 
 .desktop .main {
     height: 577px;
-    left: 83px;
+    left: 13px;
     position: relative;
     top: 85px;
-    width: 1271px;
+    width: 800px;
 }
 
 .desktop .overlap {
@@ -29,48 +29,45 @@
     width: 446px;
 }
 
-
-.desktop .bt {
+.desktop .bt-1 {
     background-color: #e7dbdb;
     height: 100px;
-    left: 0;
+    left: 35px;
     position: absolute;
-    top: 0;
+    top: 200px;
     width: 100px;
 }
 
 .desktop .bt-2 {
-    background-color: #ffffff;
+    background-color: #471d1d;
     height: 100px;
-    left: 0;
+    left: 35px;
     position: absolute;
-    top: 110px;
+    top: 310px;
     width: 100px;
 }
 
-.desktop .bt-wrapper {
-    background-color: #ffffff;
+.desktop .bt-3 {
+    background-color: #c45f5f;
     height: 100px;
-    left: 0;
+    left: 35px;
     position: absolute;
-    top: 110px;
+    top: 420px;
     width: 100px;
 }
-
-
 
 .desktop .main {
     height: 577px;
-    left: 83px;
+    left: 0.1%;
     position: relative;
-    top: 85px;
-    width: 1271px;
+    top: 77px;
+    width: 650px;
 }
 
 .desktop .overlap {
     background-color: #d5cbcb;
     height: 412px;
-    left: 870px;
+    left: 660px;
     position: absolute;
     top: 57px;
     width: 446px;
