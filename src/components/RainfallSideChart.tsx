@@ -102,7 +102,7 @@ const RainfallSideChart: React.FC = () => {
           tickLine={false} />
 
         {/* 기준선 (예: 수위 10m 기준선) */}
-        <ReferenceLine y={5} stroke="red" label="기준 수위" />
+        <ReferenceLine y={14} stroke="red" label="기준 수위" />
 
         {/* Dynamic reference line based on checktime */}
         {referenceIndex !== null && (

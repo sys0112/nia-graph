@@ -1,0 +1,94 @@
+.desktop {
+    background-color: #ffffff;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    width: 100%;
+}
+
+.desktop .main-wrapper {
+    background-color: #ffffff;
+    height: 1024px;
+    width: 1440px;
+}
+
+.desktop .main {
+    height: 577px;
+    left: 13px;
+    position: relative;
+    top: 85px;
+    width: 800px;
+}
+
+.chart-container {
+    justify-content: space-between;
+    align-items: center;
+    border: 2px solid #ccc; /* 사각형 틀 추가 */
+    padding: 10px;
+    border-radius: 8px; /* 모서리 둥글게 */
+    background: #f9f9f9; /* 배경색 */
+}
+  
+
+.desktop .overlap {
+    background-color: #d5cbcb;
+    height: 412px;
+    left: 825px;
+    position: absolute;
+    top: 0;
+    width: 446px;
+}
+
+.desktop .bt-1 {
+    background-color: #e7dbdb;
+    height: 100px;
+    left: 35px;
+    position: absolute;
+    top: 200px;
+    width: 100px;
+}
+
+.desktop .bt-2 {
+    background-color: #471d1d;
+    height: 100px;
+    left: 35px;
+    position: absolute;
+    top: 310px;
+    width: 100px;
+}
+
+.desktop .bt-3 {
+    background-color: #c45f5f;
+    height: 100px;
+    left: 35px;
+    position: absolute;
+    top: 420px;
+    width: 100px;
+}
+
+.desktop .main {
+    height: 577px;
+    left: 0.1%;
+    position: relative;
+    top: 77px;
+    width: 650px;
+}
+
+.desktop .overlap {
+    background-color: #d5cbcb;
+    height: 412px;
+    left: 660px;
+    position: absolute;
+    top: 57px;
+    width: 446px;
+}
+
+.desktop .overlap-group {
+    background-color: #ffffff;
+    background-size: 100% 100%;
+    height: 343px;
+    left: 12px;
+    position: absolute;
+    top: 58px;
+    width: 422px;
+}
