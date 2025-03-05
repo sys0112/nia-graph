@@ -3,7 +3,7 @@ import { LineChart, XAxis, YAxis, Tooltip, CartesianGrid, Line, ReferenceDot, Ba
 
 interface DataItem {
   time: number;
-  alarm: number;
+  alarm: boolean; // isalarm을 boolean으로 변경
   listidx: number;
   predictedIntensity: number;
   rainfallIntensity: number;
@@ -18,19 +18,27 @@ const IntensityChart: React.FC = () => {
       .then((jsonData) => {
         console.log(jsonData);
 
-        const transformedData: DataItem[] = jsonData
-          .map((item: any, index: number) => {
-            const time = (index + 1) * 100;
-            return {
-              time,
-              alarm: item.isalarm,
-              listidx: item.listidx,
-              predictedIntensity: 871.47 * Math.pow(time, -0.638),
-              rainfallIntensity: item.rainfallIntensity || Math.random() * 20, // 예제 데이터
-            };
-          });
+        // 원래 순서대로 predictedIntensity 값을 계산
+        const originalData: DataItem[] = jsonData.map((item: any, index: number) => {
+          const time = (index + 1) * 100;
+          return {
+            time,
+            alarm: item.isalarm,
+            listidx: item.listidx,
+            predictedIntensity: 871.47 * Math.pow(time, -0.638), // 원래 순서 기준으로 계산
+            rainfallIntensity: item.rainfallintensity || Math.random() * 20, // 예제 데이터
+          };
+        });
 
-        setData(transformedData);
+        // listidx 기준으로 정렬하되, predictedIntensity는 원래 순서 유지
+        const sortedData = [...originalData]
+          .sort((a, b) => a.listidx - b.listidx)
+          .map((item, index) => ({
+            ...item,
+            predictedIntensity: originalData[index].predictedIntensity, // 원래 순서의 값을 유지
+          }));
+
+        setData(sortedData);
       })
       .catch((error) => console.error("Error fetching data:", error));
   }, []);
@@ -48,9 +56,13 @@ const IntensityChart: React.FC = () => {
         <Tooltip />
         <Line type="monotone" dataKey="predictedIntensity" stroke="#ff7300" dot={false} strokeDasharray="5 5" />
         <Bar dataKey="rainfallIntensity" fill="#8884d8" barSize={6} />
-        {/* {data.map((entry, index) => (
-          <ReferenceDot key={index} x={entry.time} y={entry.alarm} r={4} fill="red" stroke="red" />
-        ))} */}
+
+        {/* isalarm이 true인 경우에만 빨간색 점 표시 */}
+        {data
+          .filter((entry) => entry.alarm) // alarm이 true인 경우만 필터링
+          .map((entry, index) => (
+            <ReferenceDot key={index} x={entry.time} y={entry.rainfallIntensity} r={4} fill="red" stroke="red" />
+          ))}
       </LineChart>
     </div>
   );

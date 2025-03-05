@@ -44,6 +44,12 @@
     height: 100px;
     left: 35px;
     position: absolute;
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
     top: 200px;
     width: 100px;
     border-radius: 8px; /* 모서리 둥글게 */
@@ -54,6 +60,12 @@
     height: 100px;
     left: 35px;
     position: absolute;
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
     top: 310px;
     width: 100px;
     border-radius: 8px; /* 모서리 둥글게 */
@@ -64,6 +76,12 @@
     height: 100px;
     left: 35px;
     position: absolute;
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
     top: 420px;
     width: 100px;
     border-radius: 8px; /* 모서리 둥글게 */
@@ -85,6 +103,21 @@
     top: 57px;
     width: 446px;
 }
+
+.highlight {
+    font-size: 24px; /* Increase the size of "위험" */
+    color: red; /* Change color to red for emphasis */
+  }
+
+.highlight2 {
+    font-size: 24px; /* Increase the size of "위험" */
+
+  }
+
+.highlight3 {
+    font-size: 18px; /* Increase the size of "위험" */
+
+  }
 
 /* .desktop .overlap-group {
     background-color: #ffffff;
