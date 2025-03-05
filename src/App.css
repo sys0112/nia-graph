@@ -31,7 +31,7 @@
   
 
 .desktop .overlap {
-    background-color: #d5cbcb;
+    /* background-color: #d5cbcb; */
     height: 412px;
     left: 825px;
     position: absolute;
@@ -40,30 +40,33 @@
 }
 
 .desktop .bt-1 {
-    background-color: #e7dbdb;
+    background-color: #2e3155;
     height: 100px;
     left: 35px;
     position: absolute;
     top: 200px;
     width: 100px;
+    border-radius: 8px; /* 모서리 둥글게 */
 }
 
 .desktop .bt-2 {
-    background-color: #471d1d;
+    background-color: #2e3155;
     height: 100px;
     left: 35px;
     position: absolute;
     top: 310px;
     width: 100px;
+    border-radius: 8px; /* 모서리 둥글게 */
 }
 
 .desktop .bt-3 {
-    background-color: #c45f5f;
+    background-color: #2e3155;
     height: 100px;
     left: 35px;
     position: absolute;
     top: 420px;
     width: 100px;
+    border-radius: 8px; /* 모서리 둥글게 */
 }
 
 .desktop .main {
@@ -75,7 +78,7 @@
 }
 
 .desktop .overlap {
-    background-color: #d5cbcb;
+    /* background-color: #d5cbcb; */
     height: 412px;
     left: 660px;
     position: absolute;

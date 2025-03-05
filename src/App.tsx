@@ -13,15 +13,15 @@ const App: React.FC = () => {
     
     <div className="desktop">
 
-          <div className="bt-1" />
+          <div className="bt-1">bt1</div>
           <LeftMenu />
 
           <div className="div-wrapper">
           </div>
           
-          <div className="bt-2" />
+          <div className="bt-2">bt2</div>
 
-          <div className="bt-3" />
+          <div className="bt-3">bt3</div>
 
 
 
