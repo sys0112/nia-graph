@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { CalendarIcon, Search } from "lucide-react";
 
 const ChartHeader: React.FC = () => {
   const [minute, setMinute] = useState("00");
@@ -27,6 +28,7 @@ const ChartHeader: React.FC = () => {
         onChange={(e) => setDate(e.target.value)}
         className="date-picker"
       />
+       {/* <CalendarIcon size={16} /> */}
 
       {/* 시 선택 드롭다운 */}
       <select value={hour} onChange={(e) => setHour(e.target.value)}>
@@ -48,7 +50,7 @@ const ChartHeader: React.FC = () => {
 
       {/* 검색 버튼 */}
       <button className="search-button">
-        🔍
+        <Search size={10} />
       </button>
     </div>
   );
